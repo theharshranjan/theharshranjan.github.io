@@ -178,7 +178,7 @@ else{
   const mark=()=>{$$('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tool));$$('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===color));$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===S.layout))};
   const phs=()=>{$$('.ph').forEach(e=>e.remove());const l=lays.find(x=>x[0]===S.layout);if(l&&l[2]){const d=document.createElement('div');d.className='ph';d.textContent='camera';const m=l[2].match(/left:([\d.]+)%;top:([\d.]+)%;width:([\d.]+)%;height:([\d.]+)%/)||l[2].match(/left:([\d.]+)%;top:(0);width:([\d.]+)%;height:([\d.]+)%/);if(m){d.style.cssText=`left:${m[1]}%;top:${m[2]}%;width:${m[3]}%;height:${m[4]}%`;$('#fr').appendChild(d)}}};
   const view=()=>{
-    const s=L.slides[i];$('#im').style.display=s?'block':'none';if(s)$('#im').src=s;$('#th').src=L.slides[0]||'';
+    const s=L.slides[i];$('#im').style.display=s?'block':'none';if(s)$('#im').src=s;$('#th').style.visibility=L.slides[0]?'visible':'hidden';if(L.slides[0])$('#th').src=L.slides[0];
     $('#note').value=L.notes[i]||'';$('#pos').textContent=`${L.slides.length?i+1:0} / ${L.slides.length}`;
     $('#ttl').value=L.title;$('#chp').value=L.chapter;if(!$('#st').dataset.t)$('#st').value=L.title+' – '+L.chapter;
     $('#upc').innerHTML=[1,2].map(n=>L.slides[i+n]?`<div class="up"><img src="${L.slides[i+n]}"><span>${(L.notes[i+n]||'Slide '+(i+n+1)).split('\n')[0].slice(0,34)}</span></div>`:'').join('')||'<span class="dim">Aur slide nahi</span>';
