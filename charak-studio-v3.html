@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Samarpan Charak Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+:root{--bg:#0b1520;--p1:#112030;--p2:#172b3f;--ln:#243a50;--gold:#e3b650;--gold2:#c99a33;--tx:#e8eef5;--dim:#8ea3b8;--grn:#2fbf71;--red:#e5483b;--blue:#2d6cdf}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:'Inter','Tiro Devanagari Sanskrit',sans-serif;background:var(--bg);color:var(--tx);font-size:13px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold);outline:none}
+input,textarea,select{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;width:100%}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+/* shell */
+#pres{height:100%;display:grid;grid-template-rows:54px 1fr}
+.top{display:flex;align-items:center;gap:22px;padding:0 16px;border-bottom:1px solid var(--ln);background:var(--p1)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--gold);white-space:nowrap}
+.brand svg{width:34px;height:34px}.tabs{display:flex;gap:4px;height:100%}
+.tab{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:0 14px;color:var(--dim);font-size:14px}
+.tab.on{color:var(--gold);border-color:var(--gold)}
+.stat{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--dim)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#667;margin-right:6px}.dot.ok{background:var(--grn)}
+.av{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+.main{display:grid;grid-template-columns:220px minmax(0,1fr) 310px;gap:12px;padding:12px;min-height:0}
+.card{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+h3{margin:0 0 8px;font-size:13px;font-weight:600}
+.lec{display:flex;gap:10px;align-items:center}.lec img{width:44px;height:44px;border-radius:6px;object-fit:cover;background:var(--p2)}
+.item{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:8px;padding:10px 8px;text-align:left}
+.item:hover{background:var(--p2)}.item.on{background:var(--p2)}.item b{margin-left:auto;font-weight:500;color:var(--dim)}
+.qa button{width:100%;margin-bottom:8px;text-align:center}
+.center{display:flex;flex-direction:column;gap:10px;min-height:0}
+#fw{flex:1;min-height:0;display:grid;place-items:center;border-radius:12px;background:var(--p1);border:1px solid var(--ln);padding:8px}
+#fr{position:relative;background:#0e2a24;border-radius:6px;overflow:hidden}
+#fr img,#fr canvas{position:absolute;inset:0;width:100%;height:100%}#fr img{object-fit:contain}#fr canvas{touch-action:none}
+.ph{position:absolute;display:grid;place-items:center;border:2px dashed var(--gold);color:var(--gold);background:rgba(11,21,32,.55);font-size:11px;border-radius:6px;pointer-events:none}
+.tools{display:flex;align-items:center;gap:6px;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:8px 10px;flex-wrap:wrap}
+.tools button{padding:7px 9px}.tools .on{background:#1f3b66;border-color:var(--blue);color:#fff}
+.sw{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid #0006}.sw.on{outline:2px solid #fff}
+.sep{width:1px;height:22px;background:var(--ln);margin:0 4px}
+.bot{display:grid;grid-template-columns:2.2fr 1fr;gap:12px;height:clamp(200px,32vh,300px)}
+#note{width:100%;height:calc(100% - 26px);resize:none;background:transparent;border:0;padding:0;line-height:1.65;font-size:17px}
+.up{display:flex;gap:8px;align-items:center;margin-bottom:6px}.up img{width:56px;height:32px;object-fit:contain;background:#0e2a24;border-radius:4px}
+.lock{color:var(--grn);font-size:11px}
+.scard{display:flex;flex-direction:column;min-height:0}.scard #note{flex:1;height:auto}
+.sh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mini{padding:4px 9px;font-size:12px}.mini.on{background:#1f3b66;border-color:var(--blue);color:#fff}
+.pdfv{display:none;flex:1;min-height:0;overflow:auto;background:#0b1520;border-radius:8px}
+.pdfv img{display:block;margin:0 auto 8px;background:#fff}
+.bot.big{height:58vh}
+.soon{font-size:10px;background:var(--p2);border:1px solid var(--ln);padding:1px 6px;border-radius:10px;color:var(--dim);margin-left:6px}
+.gl{width:100%;padding:13px;font-size:16px;font-weight:600;background:linear-gradient(#efc765,#cf9f35);color:#2a1b00;border:0;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
+.tg{width:38px;height:20px;border-radius:12px;background:#2a3a4a;position:relative;opacity:.6}.tg::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#9ab}
+.lays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lay{padding:5px;font-size:10px;text-align:center;line-height:1.2}.lay.on{border-color:var(--gold);background:#2a2412}
+.lay i{display:block;position:relative;height:30px;background:#0e2a24;border-radius:3px;margin-bottom:4px}.lay i s{position:absolute;background:var(--gold);border-radius:2px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:9}.modal.show{display:grid}
+.mb{background:var(--p1);border:1px solid var(--gold);border-radius:14px;padding:22px;max-width:640px;width:92%;max-height:86vh;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0e2a24;border-radius:4px;cursor:pointer;border:2px solid transparent}.grid img.on{border-color:var(--gold)}
+.pane{display:none;padding:24px;color:var(--dim)}.pane.show{display:block}
+.warn{color:#ffb59d;font-size:12px}
+/* audience */
+body.aud{background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none}
+.stage{width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:#0e2a24;display:flex;flex-direction:column}
+.sb{flex:1;position:relative;min-height:0;display:flex}.wrap{flex:1;position:relative;min-width:0}
+.mn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0e2a24}
+.mn img,.mn canvas{position:absolute;inset:0;width:100%;height:100%}.mn img{object-fit:contain}
+.ldot{position:absolute;width:2.2%;aspect-ratio:1;border-radius:50%;background:#ff2a1a;box-shadow:0 0 14px 6px #ff2a1a88;transform:translate(-50%,-50%);display:none;pointer-events:none}
+video{background:#000;object-fit:cover;display:none}
+.L-sc video{display:block;position:absolute;right:1.5%;bottom:3%;width:21%;aspect-ratio:4/3;border:2px solid var(--gold);border-radius:10px}
+.L-co video{display:block;position:absolute;inset:0;width:100%;height:100%}.L-co .mn{z-index:2;background:none}.L-co .mn img{display:none}
+.L-pip video{display:block;width:27%;height:100%}
+.bar{height:6.4%;display:flex;align-items:center;gap:1.2vw;padding:0 2vw;background:#0b241e;border-top:1px solid var(--gold2);color:#f3e4b8;font-size:min(1.9vh,1.05vw)}
+.bar svg{height:72%;width:auto}.bar b{font-family:'Cormorant Garamond',serif;font-size:1.6em;letter-spacing:.2em;color:var(--gold)}.bar .t{margin-left:auto}
+</style></head><body><div id="app"></div>
+<script>
+const P={ptr:'M5 3l14 8-6 2-2 6z',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',hl:'M9 11l5 5M4 20h6l9-9-5-5-9 9z',rect:'M4 6h16v12H4z',ell:'M12 4a8 7 0 1 0 .01 0z',arr:'M5 19L19 5M10 5h9v9',tx:'M5 6h14M12 6v13',un:'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 8',re:'M15 7l5 5-5 5M20 12H10a6 6 0 0 0 0 8',tr:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',er:'M4 16l9-9 6 6-6 6H8zM9 11l6 6',sl:'M3 5h18v12H3zM8 21h8',sc:'M5 4h12l2 2v14H5zM9 9h6M9 13h6',an:'M4 20l1-4L16 5l3 3L8 19z',rs:'M5 5h14v14H5zM9 9h6v6H9z',tm:'M12 7v5l3 2M12 3a9 9 0 1 0 .01 0z'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
+const LOTUS='<svg viewBox="0 0 48 48" fill="none" stroke="#e3b650" stroke-width="1.6"><path d="M24 8c5 5 7 11 0 22-7-11-5-17 0-22zM24 30c-8-1-14-6-15-14 8 0 13 5 15 14zM24 30c8-1 14-6 15-14-8 0-13 5-15 14zM8 30c6 3 12 3 16 0 4 3 10 3 16 0-3 6-10 9-16 9S11 36 8 30z"/></svg>';
+const COLORS=['#e5483b','#f5d442','#2d6cdf','#2fbf71','#ffffff'];
+const db=()=>new Promise(r=>{const q=indexedDB.open('charak',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result)});
+const dbget=async k=>{const d=await db();return new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result)})};
+const dbset=async(k,v)=>{const d=await db();return new Promise(r=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=r})};
+const ch=new BroadcastChannel('samarpan-charak'),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L={title:'Charak Samhita',chapter:'Sutrasthana – Chapter 4',slides:[],notes:[],strokes:[]},i=0;
+let S=Object.assign({layout:'sc',mirror:false,dev:'',camOn:true},JSON.parse(localStorage.getItem('cs_set')||'{}'));
+const setS=o=>{Object.assign(S,o);localStorage.setItem('cs_set',JSON.stringify(S))};
+function paint(cv,list,live){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const x=cv.getContext('2d');x.clearRect(0,0,W,H);x.lineJoin='round';
+  [...(list||[]),...(live?[live]:[])].forEach(s=>{
+    const q=s.pts.map(p=>[p[0]*W,p[1]*H]);if(!q.length)return;
+    x.beginPath();x.strokeStyle=x.fillStyle=s.c;x.globalAlpha=s.t==='hl'?.35:1;x.lineWidth=(s.t==='hl'?s.w*5:s.w)*W/1000;x.lineCap=s.t==='hl'?'butt':'round';
+    if(s.t==='tx'){x.font=`600 ${W/28}px Inter,'Tiro Devanagari Sanskrit',sans-serif`;x.fillText(s.s,q[0][0],q[0][1])}
+    else if(s.t==='rect'&&q[1])x.strokeRect(q[0][0],q[0][1],q[1][0]-q[0][0],q[1][1]-q[0][1]);
+    else if(s.t==='ell'&&q[1]){x.ellipse((q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2,Math.abs(q[1][0]-q[0][0])/2,Math.abs(q[1][1]-q[0][1])/2,0,0,7);x.stroke()}
+    else if(s.t==='arr'&&q[1]){const a=Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0]),h=W/45;x.moveTo(...q[0]);x.lineTo(...q[1]);x.moveTo(...q[1]);x.lineTo(q[1][0]-h*Math.cos(a-.45),q[1][1]-h*Math.sin(a-.45));x.moveTo(...q[1]);x.lineTo(q[1][0]-h*Math.cos(a+.45),q[1][1]-h*Math.sin(a+.45));x.stroke()}
+    else{q.forEach((p,k)=>k?x.lineTo(...p):x.moveTo(...p));if(q.length===1)x.lineTo(q[0][0]+.1,q[0][1]);x.stroke()}
+  });x.globalAlpha=1;
+}
+const fit=(wrap,box,pad=0)=>{const r=wrap.getBoundingClientRect(),w=r.width-pad,h=r.height-pad;let bw=w,bh=w*9/16;if(bh>h){bh=h;bw=h*16/9}box.style.width=bw+'px';box.style.height=bh+'px'};
+const save=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>dbset('lecture',L),500)}})();
+/* ================= AUDIENCE ================= */
+if(location.hash==='#audience'){
+  document.body.className='aud';
+  $('#app').outerHTML=`<div class="stage"><div class="sb" id="sb"><div class="wrap" id="wr"><div class="mn" id="mn"><img id="im" alt=""><canvas id="cv"></canvas><div class="ldot" id="ld"></div></div></div><video id="vd" autoplay muted playsinline></video></div>
+  <div class="bar">${LOTUS}<b>SAMARPAN</b><span class="t" id="tt"></span></div></div>`;
+  let live=null,camMsg='off',stream=null;
+  const draw=()=>{$('#sb').className='sb L-'+S.layout;fit($('#wr'),$('#mn'));const s=L.slides[i];$('#im').style.display=s?'block':'none';if(s)$('#im').src=s;
+    $('#tt').textContent=L.title+' • '+L.chapter+'  |  Rooted in Ayurveda. Guided by Science.';paint($('#cv'),L.strokes[i],live);$('#vd').style.transform=S.mirror?'scaleX(-1)':''};
+  async function cam(){
+    if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+    if(!S.camOn||S.layout==='so'){camMsg='off';return}
+    try{stream=await navigator.mediaDevices.getUserMedia({video:S.dev?{deviceId:{exact:S.dev},width:1280}:{width:1280},audio:false});$('#vd').srcObject=stream;camMsg='on'}
+    catch(e){camMsg='error: '+e.name}
+  }
+  const load=async()=>{const d=await dbget('lecture');if(d)L=d;draw()};
+  const pong=()=>ch.postMessage({k:'pong',cam:camMsg});
+  ch.onmessage=({data:m})=>{
+    if(m.k==='reload')load();
+    if(m.k==='go'){i=m.i;L.strokes[i]=m.strokes||[];L.title=m.title;L.chapter=m.chapter;live=null;draw()}
+    if(m.k==='strokes'){L.strokes[m.i]=m.strokes;live=null;draw()}
+    if(m.k==='live'){live=m.s;paint($('#cv'),L.strokes[i],live)}
+    if(m.k==='set'){Object.assign(S,m.S);draw();cam().then(pong)}
+    if(m.k==='laser'){const d=$('#ld');if(m.off){d.style.display='none';return}d.style.display='block';d.style.left=m.x*100+'%';d.style.top=m.y*100+'%'}
+  };
+  addEventListener('resize',draw);addEventListener('dblclick',()=>document.documentElement.requestFullscreen?.());
+  load().then(cam).then(()=>{pong();ch.postMessage({k:'hello'})});setInterval(pong,3000);
+}
+/* ================= PRESENTER ================= */
+else{
+  let tool='ptr',color=COLORS[0],cur=null,undone=[],t0=null,lastL=0,seen=0,camInfo='';
+  const tools=[['ptr','Pointer (laser)'],['pen','Pen'],['hl','Highlighter'],['rect','Rectangle'],['ell','Circle'],['arr','Arrow'],['tx','Text'],['er','Eraser']];
+  const lays=[['sc','Slides + Cam','<s style="left:62%;top:55%;width:32%;height:38%"></s>'],['so','Slides Only',''],['co','Cam Only','<s style="left:20%;top:12%;width:60%;height:76%"></s>'],['pip','PiP Right','<s style="left:72%;top:0;width:28%;height:100%"></s>']];
+  $('#app').outerHTML=`<div id="pres">
+  <div class="top"><div class="brand">${LOTUS}Samarpan Charak Studio</div>
+   <div class="tabs">${['Live Workspace','Library','Schedule','Settings'].map((t,k)=>`<button class="tab ${k?'':'on'}" data-tab="${k}">${t}</button>`).join('')}</div>
+   <div class="stat"><span><span class="dot" id="cd"></span><span id="ct">Audience window band hai</span></span><span class="av">H</span></div></div>
+  <div class="main" id="m0">
+   <div class="col">
+    <div class="card"><h3>Current Lecture</h3><div class="lec"><img id="th" alt=""><div><input id="ttl" style="padding:4px 6px;margin-bottom:4px"><input id="chp" style="padding:4px 6px;font-size:11px"></div></div></div>
+    <div class="card" style="padding:6px">
+     <button class="item" id="bSl">${ic('sl')}Slides<b id="pos">0 / 0</b></button>
+     <button class="item" id="bSc">${ic('sc')}Script<b>›</b></button>
+     <button class="item" id="bAn">${ic('an')}Annotations<b>›</b></button>
+     <button class="item" id="bRs">${ic('rs')}Resources<span class="soon">Soon</span></button>
+     <button class="item" id="bTm">${ic('tm')}Timer<b id="tm">00:00</b></button></div>
+    <div class="card qa"><h3>Quick Actions</h3><button id="next">Next Slide →</button><button id="prev">← Previous Slide</button><button id="cl">Clear Annotations</button><button id="fs">Full Screen</button><button id="imp">Slides Import (PDF/Images)</button><input type="file" id="file" accept=".pdf,image/*" multiple hidden><div class="warn" id="msg"></div></div>
+   </div>
+   <div class="center"><div id="fw"><div id="fr"><img id="im" alt=""><canvas id="cv"></canvas></div></div>
+    <div class="tools" id="tl">${tools.map(([k,n])=>`<button data-t="${k}" title="${n}">${ic(k)}</button>`).join('')}<span class="sep"></span><button id="un" title="Undo">${ic('un')}</button><button id="re" title="Redo">${ic('re')}</button><span class="sep"></span>${COLORS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}"></button>`).join('')}<span class="sep"></span><button id="tr" title="Clear slide">${ic('tr')}</button></div>
+    <div class="bot"><div class="card scard"><div class="sh"><b>Your Script (Private)</b><button class="mini on" id="tN">Notes</button><button class="mini" id="tP">PDF</button><span class="lock">🔒 Only you</span><span style="flex:1"></span><button class="mini" id="zm">A−</button><button class="mini" id="zp">A+</button><button class="mini" id="up">Script PDF upload</button><button class="mini" id="bg">⤢ Bada</button><input type="file" id="pf" accept=".pdf" hidden></div><textarea id="note" placeholder="Is slide par kya bolna hai..."></textarea><div class="pdfv" id="pv"></div></div>
+     <div class="card"><h3>Upcoming</h3><div id="upc"></div></div></div></div>
+   <div class="col"><div class="card"><h3>YouTube Live</h3>
+     <div style="margin-bottom:10px"><span class="dot" id="cd2"></span><span id="cs2" class="dim">Camera: —</span></div>
+     <label class="dim">Stream Title</label><input id="st" style="margin:4px 0 10px">
+     <label class="dim">Schedule (reference)</label><div style="display:flex;gap:6px;margin:4px 0 12px"><input type="date" id="sd"><input type="time" id="stm"></div>
+     <button class="gl" id="gl">Go Live</button>
+     <div class="row"><span>Recording<span class="soon">Soon</span></span><span class="tg"></span></div>
+     <div class="row"><span>Auto Upload to YouTube<span class="soon">Soon</span></span><span class="tg"></span></div>
+     <h3 style="margin-top:14px">Stream Layout</h3><div class="lays">${lays.map(([k,n,s])=>`<button class="lay" data-l="${k}"><i>${s}</i>${n}</button>`).join('')}</div></div></div>
+  </div>
+  <div class="main pane" id="m1"><div class="card" style="grid-column:1/-1"><h3>Library <span class="soon">Soon</span></h3>Yahan Charak Samhita → Sutrasthana → Chapter → topics ki lecture library aayegi (Cloudflare database ke baad). Abhi ek hi lecture save hota hai.</div></div>
+  <div class="main pane" id="m2"><div class="card" style="grid-column:1/-1"><h3>Schedule <span class="soon">Soon</span></h3>YouTube API se scheduled broadcast baad ke phase mein. Abhi Live Workspace mein tareekh/samay sirf yaad ke liye hai.</div></div>
+  <div class="main pane" id="m3"><div class="card" style="grid-column:1/-1;max-width:520px"><h3>Settings: Camera</h3>
+    <p class="dim">Phone camera (DroidCam/Iriun) ya webcam. Camera audience window mein chalta hai, isliye OBS mein camera alag se mat jodna, sirf audience window capture karo.</p>
+    <button id="perm">Camera permission do / list refresh</button><select id="dv" style="margin:10px 0"></select>
+    <label><input type="checkbox" id="mr" style="width:auto"> Mirror</label> &nbsp; <label><input type="checkbox" id="co" style="width:auto"> Camera on</label>
+    <div class="row"><button id="rst">Lecture reset (slides delete)</button></div></div></div>
+  <div class="modal" id="gm"><div class="mb"><h3 style="font-size:18px">Go Live: 4 kadam</h3>
+   <ol style="line-height:1.9"><li>"Audience window" kholo (neeche button). Camera chalu hone ka intezaar karo.</li><li>OBS mein <b>Window Capture</b> se wahi window lo. Camera OBS mein mat jodo.</li><li>Title copy karo, phir YouTube Studio → Create → Go live → Stream, aur OBS mein stream key daalo (key kahin share nahi karni).</li><li>OBS mein Start Streaming. Pehli baar Unlisted test karo.</li></ol>
+   <div class="row" style="justify-content:flex-start"><button id="oa">Audience window kholo</button><button id="cp">Title copy</button><a href="https://studio.youtube.com" target="_blank" rel="noopener"><button>YouTube Studio</button></a><button id="gx">Band</button></div>
+   <p class="dim">Seedha "Go Live" button (YouTube API se) agle phase mein aayega. Recording aur auto-upload bhi.</p></div></div>
+  <div class="modal" id="sm"><div class="mb"><h3>Slides</h3><div class="grid" id="gr"></div><div class="row"><button id="sx">Band</button></div></div></div></div>`;
+  const cv=$('#cv'),st=()=>L.strokes[i]||(L.strokes[i]=[]),send=m=>ch.postMessage(m);
+  const sendGo=()=>send({k:'go',i,strokes:st(),title:L.title,chapter:L.chapter});
+  const mark=()=>{$$('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tool));$$('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===color));$$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===S.layout))};
+  const phs=()=>{$$('.ph').forEach(e=>e.remove());const l=lays.find(x=>x[0]===S.layout);if(l&&l[2]){const d=document.createElement('div');d.className='ph';d.textContent='camera';const m=l[2].match(/left:([\d.]+)%;top:([\d.]+)%;width:([\d.]+)%;height:([\d.]+)%/)||l[2].match(/left:([\d.]+)%;top:(0);width:([\d.]+)%;height:([\d.]+)%/);if(m){d.style.cssText=`left:${m[1]}%;top:${m[2]}%;width:${m[3]}%;height:${m[4]}%`;$('#fr').appendChild(d)}}};
+  const view=()=>{
+    const s=L.slides[i];$('#im').style.display=s?'block':'none';if(s)$('#im').src=s;$('#th').src=L.slides[0]||'';
+    $('#note').value=L.notes[i]||'';$('#pos').textContent=`${L.slides.length?i+1:0} / ${L.slides.length}`;
+    $('#ttl').value=L.title;$('#chp').value=L.chapter;if(!$('#st').dataset.t)$('#st').value=L.title+' – '+L.chapter;
+    $('#upc').innerHTML=[1,2].map(n=>L.slides[i+n]?`<div class="up"><img src="${L.slides[i+n]}"><span>${(L.notes[i+n]||'Slide '+(i+n+1)).split('\n')[0].slice(0,34)}</span></div>`:'').join('')||'<span class="dim">Aur slide nahi</span>';
+    fit($('#fw'),$('#fr'),16);paint(cv,st());mark();phs()};
+  const go=k=>{if(!L.slides.length)return;i=Math.max(0,Math.min(L.slides.length-1,k));undone=[];view();sendGo();save();t0=t0||Date.now()};
+  const norm=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  cv.onpointerdown=e=>{
+    if(tool==='ptr'||!L.slides.length)return;cv.setPointerCapture(e.pointerId);t0=t0||Date.now();const p=norm(e);
+    if(tool==='er'){cur='er';erase(p);return}
+    if(tool==='tx'){const s=prompt('Text likho:');if(s){st().push({t:'tx',c:color,w:3,s,pts:[p]});send({k:'strokes',i,strokes:st()});paint(cv,st());save()}return}
+    cur={t:tool,c:color,w:tool==='hl'?5:3.2,pts:['rect','ell','arr'].includes(tool)?[p,p]:[p]};
+  };
+  cv.onpointermove=e=>{
+    const p=norm(e);
+    if(tool==='ptr'){const n=Date.now();if(n-lastL>25){lastL=n;send({k:'laser',x:p[0],y:p[1]})}return}
+    if(!cur)return;if(cur==='er'){erase(p);return}
+    if(['rect','ell','arr'].includes(cur.t))cur.pts[1]=p;else cur.pts.push(p);
+    paint(cv,st(),cur);send({k:'live',s:cur});
+  };
+  const end=()=>{if(cur&&cur!=='er'){st().push(cur);undone=[]}if(cur){send({k:'strokes',i,strokes:st()});save()}cur=null;paint(cv,st())};
+  cv.onpointerup=end;cv.onpointercancel=end;cv.onpointerleave=()=>{if(tool==='ptr')send({k:'laser',off:1})};
+  function erase(p){const n=st().length,m=.025;
+    L.strokes[i]=st().filter(s=>{const xs=s.pts.map(q=>q[0]),ys=s.pts.map(q=>q[1]);
+      if(['rect','ell','arr'].includes(s.t))return!(p[0]>Math.min(...xs)-m&&p[0]<Math.max(...xs)+m&&p[1]>Math.min(...ys)-m&&p[1]<Math.max(...ys)+m);
+      return!s.pts.some(q=>Math.hypot((q[0]-p[0])*16,(q[1]-p[1])*9)<.4)});
+    if(st().length!==n){paint(cv,st());send({k:'strokes',i,strokes:st()})}}
+  const push=()=>{send({k:'strokes',i,strokes:st()});paint(cv,st());save()};
+  $('#un').onclick=()=>{const s=st().pop();if(s){undone.push(s);push()}};$('#re').onclick=()=>{const s=undone.pop();if(s){st().push(s);push()}};
+  $('#tr').onclick=$('#cl').onclick=()=>{L.strokes[i]=[];push()};
+  $('#bAn').onclick=()=>{if(confirm('Saari slides ke annotations hata dein?')){L.strokes=L.strokes.map(()=>[]);push()}};
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-t]'),c=e.target.closest('[data-c]'),l=e.target.closest('[data-l]');
+    if(t)tool=t.dataset.t;if(c){color=c.dataset.c;if(['er','ptr'].includes(tool))tool='pen'}
+    if(l){setS({layout:l.dataset.l});send({k:'set',S});}mark();phs()});
+  $('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  const openA=()=>window.open(location.href.split('#')[0]+'#audience','charak_aud','width=1280,height=720');
+  $('#gl').onclick=()=>$('#gm').classList.add('show');$('#gx').onclick=()=>$('#gm').classList.remove('show');$('#oa').onclick=openA;$('#cp').onclick=()=>navigator.clipboard?.writeText($('#st').value);
+  $('#st').oninput=e=>e.target.dataset.t=1;
+  $('#bSc').onclick=()=>$('#note').focus();$('#bRs').onclick=()=>msg('Resources agle phase mein.');
+  $('#bSl').onclick=()=>{$('#gr').innerHTML=L.slides.map((s,k)=>`<img src="${s}" data-k="${k}" class="${k===i?'on':''}">`).join('')||'Pehle slides import karo.';$('#sm').classList.add('show')};
+  $('#gr').onclick=e=>{if(e.target.dataset.k){go(+e.target.dataset.k);$('#sm').classList.remove('show')}};$('#sx').onclick=()=>$('#sm').classList.remove('show');
+  $('#bTm').onclick=()=>{t0=Date.now()};
+  $('#note').oninput=e=>{L.notes[i]=e.target.value;save()};
+  $('#ttl').oninput=e=>{L.title=e.target.value;sendGo();save()};$('#chp').oninput=e=>{L.chapter=e.target.value;sendGo();save()};
+  $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));[0,1,2,3].forEach(k=>$('#m'+k).style.display=k==b.dataset.tab?(k?'block':'grid'):'none');if(b.dataset.tab==0)view()});
+  [1,2,3].forEach(k=>$('#m'+k).style.display='none');
+  addEventListener('keydown',e=>{if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName))return;const k=e.key.toLowerCase();
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(i+1)}else if(e.key==='ArrowLeft')go(i-1);
+    else if(e.ctrlKey&&k==='z'){e.preventDefault();$('#un').click()}else if(e.ctrlKey&&k==='y'){e.preventDefault();$('#re').click()}
+    else{const m={p:'pen',h:'hl',e:'er',l:'ptr',t:'tx',r:'rect',c:'ell',a:'arr'}[k];if(m){tool=m;mark()}}});
+  addEventListener('resize',view);
+  setInterval(()=>{if(t0){const s=Math.floor((Date.now()-t0)/1000);$('#tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+    const ok=Date.now()-seen<7000;$('#cd').className='dot'+(ok?' ok':'');$('#ct').textContent=ok?'Audience window connected':'Audience window band hai';
+    $('#cd2').className='dot'+(ok&&camInfo==='on'?' ok':'');$('#cs2').textContent=ok?'Camera: '+(camInfo==='on'?'chalu':camInfo==='off'?'band':camInfo):'Camera: audience window kholo'},1000);
+  ch.onmessage=({data:m})=>{if(m.k==='hello'){seen=Date.now();sendGo();send({k:'set',S})}if(m.k==='pong'){seen=Date.now();camInfo=m.cam}};
+  /* script pdf reader */
+  let pdfPages=[],zoom=100,fsz=17;
+  const showT=m=>{$('#note').style.display=m==='n'?'block':'none';$('#pv').style.display=m==='p'?'block':'none';$('#tN').classList.toggle('on',m==='n');$('#tP').classList.toggle('on',m==='p')};
+  const drawPv=()=>{$('#pv').innerHTML=pdfPages.length?pdfPages.map(x=>`<img src="${x}" style="width:${zoom}%">`).join(''):'<div class="dim" style="padding:14px">"Script PDF upload" dabao, phir yahin se padho.</div>'};
+  $('#tN').onclick=()=>showT('n');$('#tP').onclick=()=>showT('p');
+  const zz=d=>{if($('#pv').style.display==='block'){zoom=Math.max(50,Math.min(220,zoom+d*15));drawPv()}else{fsz=Math.max(12,Math.min(40,fsz+d*2));$('#note').style.fontSize=fsz+'px'}};
+  $('#zm').onclick=()=>zz(-1);$('#zp').onclick=()=>zz(1);
+  $('#bg').onclick=()=>{$('.bot').classList.toggle('big');view()};
+  $('#up').onclick=()=>$('#pf').click();
+  $('#pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;showT('p');$('#pv').innerHTML='<div class="dim" style="padding:14px">PDF load ho raha hai...</div>';
+    try{const lib=await pdfjs(),pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise,out=[];
+      for(let n=1;n<=pdf.numPages;n++){$('#pv').innerHTML=`<div class="dim" style="padding:14px">Page ${n}/${pdf.numPages}...</div>`;const pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1400/v0.width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(c.toDataURL('image/jpeg',.85))}
+      pdfPages=out;await dbset('scriptpdf',out);drawPv()}catch(err){$('#pv').innerHTML='<div class="warn" style="padding:14px">Import fail: '+err.message+'</div>'}
+    e.target.value=''};
+  dbget('scriptpdf').then(x=>{pdfPages=x||[];drawPv()});
+  /* settings */
+  async function devs(){try{const t=await navigator.mediaDevices.getUserMedia({video:true});t.getTracks().forEach(x=>x.stop());const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput');
+    $('#dv').innerHTML='<option value="">Default camera</option>'+d.map(x=>`<option value="${x.deviceId}" ${x.deviceId===S.dev?'selected':''}>${esc(x.label||'Camera')}</option>`).join('')}catch(e){msg('Camera permission: '+e.name)}}
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('#perm').onclick=devs;$('#mr').checked=S.mirror;$('#co').checked=S.camOn;
+  $('#dv').onchange=e=>{setS({dev:e.target.value});send({k:'set',S})};$('#mr').onchange=e=>{setS({mirror:e.target.checked});send({k:'set',S})};$('#co').onchange=e=>{setS({camOn:e.target.checked});send({k:'set',S})};
+  $('#rst').onclick=async()=>{if(confirm('Saari slides aur notes delete honge. Pakka?')){L={title:L.title,chapter:L.chapter,slides:[],notes:[],strokes:[]};await dbset('lecture',L);i=0;view();send({k:'reload'})}};
+  /* import */
+  const msg=t=>{$('#msg').textContent=t||''};
+  $('#imp').onclick=()=>$('#file').click();
+  const shrink=src=>new Promise(r=>{const im=new Image();im.onload=()=>{const w=Math.min(1600,im.width),c=document.createElement('canvas');c.width=w;c.height=im.height*w/im.width;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.88))};im.src=src});
+  const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+  async function pdfjs(){if(window.pdfjsLib)return pdfjsLib;const b='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+    await new Promise((ok,no)=>{const s=document.createElement('script');s.src=b+'pdf.min.js';s.onload=ok;s.onerror=()=>no(new Error('pdf.js load nahi hua (internet?)'));document.head.appendChild(s)});
+    pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([await (await fetch(b+'pdf.worker.min.js')).text()],{type:'text/javascript'}));return pdfjsLib}
+  $('#file').onchange=async e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})),out=[];
+    try{for(const f of fs){if(/pdf/i.test(f.type+f.name)){const lib=await pdfjs(),pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;
+        for(let n=1;n<=pdf.numPages;n++){msg(`PDF ${n}/${pdf.numPages}...`);const pg=await pdf.getPage(n),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1600/v0.width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(c.toDataURL('image/jpeg',.88))}}
+      else out.push(await shrink(await rd(f)))}
+      L.slides=out;L.notes=out.map(()=>'');L.strokes=out.map(()=>[]);i=0;await dbset('lecture',L);msg('');view();send({k:'reload'});sendGo()}catch(err){msg('Import fail: '+err.message)}e.target.value=''};
+  dbget('lecture').then(d=>{if(d)L=d;$('#st').value='';view()});
+}
+</script></body></html>
